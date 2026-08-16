@@ -21,7 +21,13 @@ import sys
 from warnings import warn
 
 import numpy as np
-from numpy.distutils.system_info import get_info
+try:
+    from numpy.distutils.system_info import get_info
+except ImportError:
+    # numpy.distutils was removed in NumPy 2.0; fall back to reporting
+    # no BLAS info, same as when the library isn't detected on the system.
+    def get_info(name):
+        return {}
 
 # should synthesizeNTF run the optimization routine?
 optimize_NTF = True

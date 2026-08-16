@@ -18,7 +18,6 @@
 
 from warnings import warn
 
-import sys
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -72,13 +71,20 @@ def lollipop(x, y, color=None, lw=2, ybot=0):
         warn('lollipop() got a non-zero ybot, but only ybot=0 is ' + \
              'supported. Setting ybot to 0.')
     
-    if (sys.version_info.minor <= 5):
+    try:
         markerline, stemlines, baseline = plt.stem(x, y, '-')
-    else:
+    except TypeError:
+        # older matplotlib defaulted to a per-line legacy mode unless
+        # explicitly opted into the (now-standard) LineCollection behavior
         markerline, stemlines, baseline = plt.stem(x, y, '-', use_line_collection=False)
     
     if not color or color == 'None':
-        color = stemlines[0].get_color()
+        try:
+            # older matplotlib: stemlines is a list of Line2D
+            color = stemlines[0].get_color()
+        except TypeError:
+            # modern matplotlib: stemlines is a single LineCollection
+            color = stemlines.get_color()[0]
     lolli_fmt = {'linewidth': lw, 'color': color}
     pop_fmt = {'mec': color, 'markerfacecolor':'None',  \
                'markersize':10, 'markeredgewidth': lw*1.1}
