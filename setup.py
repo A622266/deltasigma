@@ -18,7 +18,7 @@ setup(
     package_data={
       'deltasigma': ['tests/test_data/*.mat', 'tests/test_data/*.txt']
     },
-    install_requires=['numpy', 'scipy', 'matplotlib>=3.0.0'],
+    install_requires=['numpy', 'scipy', 'matplotlib>=3.0.0', 'setuptools'],
     zip_safe=False,
     include_package_data=True,
     author="Giuseppe Venturini and others",

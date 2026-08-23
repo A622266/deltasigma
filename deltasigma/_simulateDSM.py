@@ -30,6 +30,7 @@ import os
 from warnings import warn
 
 import numpy as np
+import setuptools
 
 from ._config import _debug, setup_args
 from ._simulateDSM_python import simulateDSM as _simulateDSM_python
@@ -59,13 +60,16 @@ except ImportError as e:
         print(str(e))
     _simulateDSM_cblas = None
 
-try:
-    import pyximport
-    pyximport.install(setup_args=setup_args, inplace=True, language_level=3)
-    from ._simulateDSM_scipy_blas import simulateDSM as _simulateDSM_scipy_blas
-except ImportError as e:
-    if _debug:
-        print(str(e))
+if _simulateDSM_cblas is None:
+    try:
+        import pyximport
+        pyximport.install(setup_args=setup_args, inplace=True, language_level=3)
+        from ._simulateDSM_scipy_blas import simulateDSM as _simulateDSM_scipy_blas
+    except ImportError as e:
+        if _debug:
+            print(str(e))
+        _simulateDSM_scipy_blas = None
+else:
     _simulateDSM_scipy_blas = None
 
 # fall back to CPython

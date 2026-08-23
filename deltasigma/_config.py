@@ -45,7 +45,11 @@ if len(blas_info) == 0 and _debug:
     warn("Numpy did not detect the BLAS library in the system")
 # Let's make an educated guess
 if 'linux' in sys.platform or 'darwin' in sys.platform:
-    guessed_include = '/usr/include'
+    guessed_include = next((path for path in (
+        '/usr/include',
+        '/usr/include/x86_64-linux-gnu',
+        '/usr/include/aarch64-linux-gnu',
+    ) if os.path.isfile(os.path.join(path, 'cblas.h'))), None)
 else:
     guessed_include = None
 # wrap it up: numpy or user-set environment var or a lucky guess on our side is
@@ -56,6 +60,8 @@ setup_args = {"script_args":(["--compiler=mingw32"]
                              if sys.platform == 'win32' else [])}
 """
 setup_args = {"script_args":[]}
+if sys.platform.startswith('linux'):
+    setup_args["options"] = {"build_ext": {"libraries": ["openblas"]}}
 lib_include = [np.get_include()]
 if "include_dirs" not in blas_info and "BLAS_H" not in os.environ and \
    'nt' not in os.name and (not guessed_include or \
