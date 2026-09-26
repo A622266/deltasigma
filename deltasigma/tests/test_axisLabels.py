@@ -2,7 +2,6 @@ import unittest
 import numpy as np
 import deltasigma as ds
 
-# from nose.tools import raises
 
 class TestAxisLabels(unittest.TestCase):
     """Test function for axisLabels()"""
@@ -21,7 +20,6 @@ class TestAxisLabels(unittest.TestCase):
         r = ['10', '25', '40', '55', '70', '85']
         self.assertTrue(r == ss)
 
-    # @raises(ValueError)
     def test_axis_label_incr_length(self):
         """Test function for axisLabels() 3/3"""
         with self.assertRaises(ValueError):

@@ -88,10 +88,10 @@ The test suite requires
 **[setuptools](https://pypi.python.org/pypi/setuptools)**,
 used to access the reference function outputs.
 
-Testing can be automated with
-**[nose](https://pypi.python.org/pypi/nose/)**, issuing:
+The test suite is run with
+**[pytest](https://pypi.org/project/pytest/)**, issuing:
 
-    nosetests -v deltasigma
+    pytest -v deltasigma
 
 ## Documentation
 

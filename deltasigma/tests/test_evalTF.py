@@ -20,7 +20,6 @@ import deltasigma as ds
 from scipy.signal import lti, tf2zpk
 from deltasigma._utils import empty
 
-#from nose.tools import raises
 
 class TestEvalTF(unittest.TestCase):
     """Test functions for evalTF()"""
@@ -65,7 +64,6 @@ class TestEvalTF(unittest.TestCase):
         """Test evalTF ABCD matrix form"""
         self.assertTrue(np.allclose(self.h6, self.h5, atol=1e-8, rtol=1e-5))
 
-    #@raises(TypeError)
     def test_evalTF_sixth(self):
         """Test unknown forms error"""
         with self.assertRaises(TypeError):

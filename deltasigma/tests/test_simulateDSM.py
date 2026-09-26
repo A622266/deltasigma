@@ -61,14 +61,8 @@ class TestSimulateDSM(unittest.TestCase):
     def test_simulateDSM_cblas(self):
         """Test function for simulateDSM_cblas()"""
         # skip if not available
-        try:
-            from nose.plugins.skip import SkipTest
-        except ImportError:
-            SkipTest = None
         if ds._simulateDSM._simulateDSM_cblas is None:
-            if SkipTest is not None:
-                raise SkipTest
-            return
+            self.skipTest("backend not available")
         v, _, _, y = ds._simulateDSM._simulateDSM_cblas(self.u, self.H, nlev=10,
                                                         x0=0.0, store_xn=True,
                                                         store_xmax=True,
@@ -95,14 +89,8 @@ class TestSimulateDSM(unittest.TestCase):
     def test_simulateDSM_scipy_blas(self):
         """Test function for simulateDSM_scipy_blas()"""
         # skip if not available
-        try:
-            from nose.plugins.skip import SkipTest
-        except ImportError:
-            SkipTest = None
         if ds._simulateDSM._simulateDSM_scipy_blas is None:
-            if SkipTest is not None:
-                raise SkipTest
-            return
+            self.skipTest("backend not available")
         v, xn, xmax, y = ds._simulateDSM._simulateDSM_scipy_blas(self.u, self.H,
                                                   nlev=10, x0=0., store_xn=True,
                                                   store_xmax=True, store_y=True)
@@ -150,15 +138,9 @@ class TestSimulateDSM(unittest.TestCase):
     def test_simulateDSM_scipy_cblas(self):
         """Test function for scipy vs cblas"""
         # skip if not available
-        try:
-            from nose.plugins.skip import SkipTest
-        except ImportError:
-            SkipTest = None
         if ds._simulateDSM._simulateDSM_scipy_blas is None or \
             ds._simulateDSM._simulateDSM_cblas is None:
-            if SkipTest is not None:
-                raise SkipTest
-            return
+            self.skipTest("backend not available")
         vb, _, _, yb = ds._simulateDSM._simulateDSM_scipy_blas(self.u,
                                     self.H, nlev=10, x0=0.,
                                     store_xn=True, store_xmax=True,
@@ -182,14 +164,8 @@ class TestSimulateDSM(unittest.TestCase):
     def test_simulateDSM_python_scipy(self):
         """Test function for Python vs scipy"""
         # skip if not available
-        try:
-            from nose.plugins.skip import SkipTest
-        except ImportError:
-            SkipTest = None
         if ds._simulateDSM._simulateDSM_scipy_blas is None:
-            if SkipTest is not None:
-                raise SkipTest
-            return
+            self.skipTest("backend not available")
         vb, _, _, yb = ds._simulateDSM._simulateDSM_scipy_blas(self.u,
                                     self.H, nlev=10, x0=0.,
                                     store_xn=True, store_xmax=True,
@@ -211,14 +187,8 @@ class TestSimulateDSM(unittest.TestCase):
     def test_simulateDSM_python_cblas(self):
         """Test function for Python vs cblas"""
         # skip if not available
-        try:
-            from nose.plugins.skip import SkipTest
-        except ImportError:
-            SkipTest = None
         if ds._simulateDSM._simulateDSM_cblas is None:
-            if SkipTest is not None:
-                raise SkipTest
-            return
+            self.skipTest("backend not available")
         vb, _, _, yb = ds._simulateDSM._simulateDSM_cblas(self.u,
                                     self.H, nlev=10, x0=0.,
                                     store_xn=True, store_xmax=True,

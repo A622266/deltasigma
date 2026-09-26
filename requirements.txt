@@ -4,6 +4,5 @@ scipy
 #intel-scipy
 matplotlib
 cython
-#nose
 setuptools
 coverage

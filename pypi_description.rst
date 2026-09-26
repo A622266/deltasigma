@@ -66,12 +66,12 @@ The test suite requires
 `setuptools <https://pypi.python.org/pypi/setuptools>`__, used to
 access the reference function outputs.
 
-Testing can be automated with
-`nose <https://pypi.python.org/pypi/nose/>`__ and triggered with:
+The test suite is run with
+`pytest <https://pypi.org/project/pytest/>`__, issuing:
 
 ::
 
-    python setup.py test
+    pytest -v deltasigma
 
 
 Documentation

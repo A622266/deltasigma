@@ -232,10 +232,10 @@ should pass both for Python 2 and 3.
 To run it locally, `setuptools <https://pypi.python.org/pypi/setuptools>`__
 is needed, as it is used to access the reference function outputs.
 
-Running the test suite may be conveniently automated installing
-`nose <https://pypi.python.org/pypi/nose/>`__, and then issuing::
+The test suite is run with
+`pytest <https://pypi.org/project/pytest/>`__, issuing::
 
-    nosetests -v deltasigma
+    pytest -v deltasigma
 
 from the repository root.
 

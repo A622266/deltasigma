@@ -20,7 +20,6 @@ import unittest
 import numpy as np
 import deltasigma as ds
 
-#from nose.tools import raises
 from scipy.signal import lti
 
 class TestPartitionABCD(unittest.TestCase):
@@ -80,7 +79,6 @@ class TestPartitionABCD(unittest.TestCase):
         self.assertTrue(np.allclose(self.ct3, cr, rtol=1e-5, atol=1e-8))
         self.assertTrue(np.allclose(self.dt3, dr, rtol=1e-5, atol=1e-8))
 
-    #@raises(ValueError)
     def test_partitionABCD_5(self):
         """Test function for partitionABCD() 5/5"""
         with self.assertRaises(ValueError):
