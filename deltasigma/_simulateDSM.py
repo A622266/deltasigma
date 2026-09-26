@@ -44,21 +44,21 @@ warned = False
 # https://github.com/ggventurini/python-deltasigma/issues
 
 try:
-    """
-    if 'nt' in os.name:
-        # if somebody actually goes through the trouble of compiling
-        # it on Windows, we'll make available a patch to re-enable it.
-        # In most cases now, users only get error messages from BLAS
-        # not being available.
-        raise ImportError('CBLAS extension disabled on Windows')
-    """
-    import pyximport
-    pyximport.install(setup_args=setup_args, language_level=3)
+    # normally compiled at install time by setup.py
     from ._simulateDSM_cblas import simulateDSM as _simulateDSM_cblas
-except ImportError as e:
-    if _debug:
-        print(str(e))
+except ImportError:
     _simulateDSM_cblas = None
+
+if _simulateDSM_cblas is None:
+    # running from an unbuilt source tree: try compiling on the fly
+    try:
+        import pyximport
+        pyximport.install(setup_args=setup_args, language_level=3)
+        from ._simulateDSM_cblas import simulateDSM as _simulateDSM_cblas
+    except ImportError as e:
+        if _debug:
+            print(str(e))
+        _simulateDSM_cblas = None
 
 if _simulateDSM_cblas is None:
     try:

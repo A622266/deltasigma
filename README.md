@@ -57,36 +57,34 @@ according to
 
 `python-deltasigma` runs on Linux, Mac OS X and Windows.
 
-Installing requires **Python 3.7+**, **numpy**(<= 1.20.3), **scipy**
-(<= 1.7.1) and **matplotlib**.  
+Installing requires **Python 3.7+**, **numpy**, **scipy**,
+**matplotlib** and **setuptools**.
 
-Strongly recommended: **Cython** - for significantly faster delta sigma modulator simulations. 
+Installing also compiles the fast CBLAS simulation backend for
+`simulateDSM()`, which needs a C compiler and the CBLAS headers and library.
+On Debian/Ubuntu:
 
-They are packaged by virtually all
-the major Linux distributions.
+    sudo apt install build-essential libopenblas-dev
 
-I do not run Windows, so I can't really provide more info (sorry), except
-that people tell me they manage to have a working setup.
+If `cblas.h` is not in a standard location, set the environment variable
+`BLAS_H` to the directory containing it. The backend links against OpenBLAS
+by default; set `BLAS_LIBS` to link against other libraries instead
+(space-separated, e.g. `BLAS_LIBS=cblas`). Installation fails if the backend
+cannot be built. Cython and numpy are fetched automatically at build time.
 
-When the dependencies are satisfied, run:
+To install a development version from Git, run from the repository root:
 
-    pip install deltasigma
+    pip install .
 
-to install the latest [original stable version](https://github.com/ggventurini/python-deltasigma) from the [Python
-Package Index (PYPI)](http://pypi.python.org), or:
-
-    python setup.py install
-
-if you're installing a development version from Git.
+`pip install deltasigma` installs the
+[original stable version](https://github.com/ggventurini/python-deltasigma)
+from the [Python Package Index (PyPI)](https://pypi.org/project/deltasigma/),
+which does not include these changes.
 
 ### Extras
 
 Install the **[sphinx](http://sphinx-doc.org/)** package to build the
 documentation yourself.
-
-The test suite requires
-**[setuptools](https://pypi.python.org/pypi/setuptools)**,
-used to access the reference function outputs.
 
 The test suite is run with
 **[pytest](https://pypi.org/project/pytest/)**, issuing:

@@ -155,32 +155,23 @@ scipy
 yourself <https://github.com/ahkab/ahkab/wiki/Install:-numpy-and-scipy>`__,
 which also apply here. Be warned, it can easily get complicated.
 
-Optional (but recommended) dependencies
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Compiled simulation backend
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The required dependencies have been kept to a minimum to allow running
-``python-deltasigma`` on workstations that are not managed by the user
-but by a system administrator - where typically installing libraries is
-not possible and software packages are disarmingly outdated.
-
-If at all possible, installing `Cython <http://www.cython.org>`__ is
-strongly recommended.
-
-``python-deltasigma`` contains python extension to simulate delta sigma
+``python-deltasigma`` contains a Cython extension to simulate delta sigma
 modulators providing a near-native execution speed -- overall roughly a
 70x speed-up compared to a plain Python implementation.
 
-On Linux, installing Cython is just one: `aptitude install cython`
-away.
+The extension is compiled when the package is installed, and installation
+fails if it cannot be built. It needs a C compiler and the CBLAS headers and
+library. On Debian/Ubuntu: ``sudo apt install build-essential
+libopenblas-dev``. On Mac OS X, a compiler may require installing XCode and
+its command-line utilities, or gcc through homebrew.
 
-On Mac OS X and Windows, Cython may be installed as part of one of the
-frameworks above. Please notice a compiler is needed, this may require
-installing XCode and its command-line utilities or gcc through homebrew,
-on Mac OS X, or Mingw, on Windows.
-
-If the BLAS headers are found on the machine, they will be used. In
-case they cannot be found automatically, it is recommended to set
-the environment variable ``BLAS_H`` to the BLAS headers directory.
+If ``cblas.h`` cannot be found automatically, set the environment variable
+``BLAS_H`` to the directory containing it. The extension links against
+OpenBLAS by default; set ``BLAS_LIBS`` to link against other libraries
+(space-separated) instead.
 
 On Mac OS X, consider linking the headers to their conventional location::
 
@@ -207,12 +198,9 @@ If you are interested in a bleeding-edge version -- potentially less stable
 `the Github repository <http://github.com/ggventurini/python-deltasigma>`__
 and check out the code from there.
 
-Then run::
+Then run, from the repository root::
 
-    python setup.py install
-
-The flag ``--user`` may be an interesting option to install the package for
-the current user only, and it doesn't require root privileges.
+    pip install .
 
 Extras for developers
 ~~~~~~~~~~~~~~~~~~~~~
@@ -229,9 +217,6 @@ need for you to build it.
 If you plan to modify the code, `python-deltasigma` comes with a complete
 unit tests suite, which is run against every commit and that any addition
 should pass both for Python 2 and 3.
-To run it locally, `setuptools <https://pypi.python.org/pypi/setuptools>`__
-is needed, as it is used to access the reference function outputs.
-
 The test suite is run with
 `pytest <https://pypi.org/project/pytest/>`__, issuing::
 

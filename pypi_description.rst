@@ -33,10 +33,10 @@ Install
 Installing requires **Python 2.6+** or **3.3+**, **numpy**, **scipy**
 (>= 0.11.0) and **matplotlib**.
 
-Strongly recommended: **Cython** - for significantly faster delta sigma
-modulator simulations.
-
-They are packaged by virtually all the major Linux distributions.
+Installing also compiles the fast CBLAS simulation backend, which
+needs a C compiler and the CBLAS headers and library (on Debian/Ubuntu:
+``sudo apt install build-essential libopenblas-dev``). Set ``BLAS_H`` to
+the directory containing ``cblas.h`` if it is not found automatically.
 
 I do not run Windows, so I can't really provide more info (sorry),
 except that people tell me they manage to have a working setup.
@@ -52,19 +52,15 @@ to install the latest stable version from the `Python Package Index
 
 ::
 
-    python setup.py install
+    pip install .
 
-if you're installing a development version from Git.
+from the repository root if you're installing a development version from Git.
 
 Extras
 ~~~~~~
 
 Install the `sphinx <http://sphinx-doc.org/>`__ package to build the
 documentation yourself.
-
-The test suite requires
-`setuptools <https://pypi.python.org/pypi/setuptools>`__, used to
-access the reference function outputs.
 
 The test suite is run with
 `pytest <https://pypi.org/project/pytest/>`__, issuing:

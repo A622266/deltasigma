@@ -54,3 +54,4 @@ nosetests.xml
 ehthumbs.db
 Icon?
 Thumbs.db
+deltasigma/_simulateDSM_cblas.c

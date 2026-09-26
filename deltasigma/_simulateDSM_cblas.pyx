@@ -27,7 +27,6 @@
 #
 
 
-# distutils: libraries = cblas
 
 """
 Fast simulator for a generic delta sigma modulator using external cblas
