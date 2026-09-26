@@ -19,7 +19,7 @@
 from __future__ import division, print_function
 
 import unittest
-import pkg_resources
+import os
 import scipy.io
 import numpy as np
 import deltasigma as ds
@@ -36,8 +36,7 @@ class TestSimulateSNR(unittest.TestCase):
         """Test function for simulateSNR() 1/4"""
         # first test: f0 = 0
         # Load test references
-        fname = pkg_resources.resource_filename(__name__,
-                                                "test_data/test_snr_amp.mat")
+        fname = os.path.join(os.path.dirname(__file__), "test_data/test_snr_amp.mat")
         amp_ref = scipy.io.loadmat(fname)['amp'].reshape((-1,))
         snr_ref = scipy.io.loadmat(fname)['snr'].reshape((-1,))
         amp_user_ref = scipy.io.loadmat(fname)['amp_user'].reshape((-1,))
@@ -90,8 +89,7 @@ class TestSimulateSNR(unittest.TestCase):
         """Test function for simulateSNR() 2/4"""
         # next test: f0 = 0
         # Load test references
-        fname = pkg_resources.resource_filename(__name__,
-                                                "test_data/test_snr_amp2.mat")
+        fname = os.path.join(os.path.dirname(__file__), "test_data/test_snr_amp2.mat")
         amp_ref = scipy.io.loadmat(fname)['amp'].reshape((-1,))
         snr_ref = scipy.io.loadmat(fname)['snr'].reshape((-1,))
         ABCD_ref = scipy.io.loadmat(fname)['ABCD'].reshape((4, 5))
@@ -124,8 +122,7 @@ class TestSimulateSNR(unittest.TestCase):
     def test_simulateSNR_3(self):
         """Test function for simulateSNR() 3/4"""
         # next test: amp is a scalar
-        fname = pkg_resources.resource_filename(__name__,
-                                                "test_data/test_snr_amp2.mat")
+        fname = os.path.join(os.path.dirname(__file__), "test_data/test_snr_amp2.mat")
         amp_ref = scipy.io.loadmat(fname)['amp'].reshape((-1,))[0]
         snr_ref = scipy.io.loadmat(fname)['snr'].reshape((-1,))[0]
         ABCD = scipy.io.loadmat(fname)['ABCD'].reshape((4, 5))
