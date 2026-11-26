@@ -55,3 +55,6 @@ ehthumbs.db
 Icon?
 Thumbs.db
 deltasigma/_simulateDSM_cblas.c
+
+# Virtual environment
+.venv/
