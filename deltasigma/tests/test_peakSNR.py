@@ -37,6 +37,9 @@ class TestPeakSNR(unittest.TestCase):
     def test_peakSNR(self):
         """Test function for peakSNR()"""
         ps, pa = ds.peakSNR(self.snr, self.amp)
+        # both values must be scalars, not 1x1 arrays
+        self.assertEqual(np.ndim(ps), 0)
+        self.assertEqual(np.ndim(pa), 0)
         self.assertTrue(np.allclose(ps, self.peak_snr, atol=1e-8, rtol=1e-5))
         self.assertTrue(np.allclose(pa, self.peak_amp, atol=1e-8, rtol=1e-5))
 
