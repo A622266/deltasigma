@@ -1,12 +1,19 @@
 python-deltasigma
 =================
 
-## Notes  
-This forked repository is maintained by **Yuki Fukuda**.  
-If you want to visit original repository,  [ggventurini/python-deltasigma](https://github.com/ggventurini/python-deltasigma).  
+## About this fork
 
-**Today, I noified that the calcuration is sometimes incorrect in vanilla python.
-I stlongly recommend to use this library with [Anaconda](https://www.anaconda.com/).**
+[A622266/deltasigma](https://github.com/A622266/deltasigma) is a fork of
+[ggventurini/python-deltasigma](https://github.com/ggventurini/python-deltasigma),
+the original package by Giuseppe Venturini, whose repository was last pushed to
+in March 2022. It includes the work of Yuki Fukuda's earlier fork, followed by
+updates for Python 3.12 and recent versions of NumPy, SciPy and Matplotlib.
+
+Yuki Fukuda's fork warned that calculations were sometimes incorrect in "vanilla"
+Python and recommended [Anaconda](https://www.anaconda.com/). The specific problem
+was not recorded here, so it cannot be confirmed as fixed. The test suite,
+including a comparison of the pure Python and CBLAS simulators, passes without
+Anaconda (see [Status](#status)).
 
 ---
 
@@ -23,19 +30,17 @@ it is very heavily based.
 
 ***
 
-**Homepage:** [python-deltasigma.io](http://python-deltasigma.io)
+**Original project homepage:** [python-deltasigma.io](http://python-deltasigma.io)
 
-**Documentation:** [docs.python-deltasigma.io](http://docs.python-deltasigma.io)
+**Original project documentation:**
+[python-deltasigma.readthedocs.io](https://python-deltasigma.readthedocs.io/en/latest/)
+(built for version 0.2.2, so it does not reflect later changes)
 
-**Original Latest version:** [0.2](https://pypi.python.org/pypi/deltasigma/)
+**Version:** 0.2.6, as set in `setup.py`. This fork is not published on PyPI.
 
-**Forked Latest version:** [0.2.7](https://github.com/Y-F-Acoustics/python-deltasigma)
-
-[![Python Package using Conda](https://github.com/Y-F-Acoustics/python-deltasigma/actions/workflows/python-package-conda.yml/badge.svg)](https://github.com/Y-F-Acoustics/python-deltasigma/actions/workflows/python-package-conda.yml)
-[![Python package](https://github.com/Y-F-Acoustics/python-deltasigma/actions/workflows/python-package.yml/badge.svg)](https://github.com/Y-F-Acoustics/python-deltasigma/actions/workflows/python-package.yml)
-[![Build Status](https://travis-ci.org/Y-F-Acoustics/python-deltasigma.svg?branch=master)](https://travis-ci.org/Y-F-Acoustics/python-deltasigma)
-[![Coverage Status](https://coveralls.io/repos/github/Y-F-Acoustics/python-deltasigma/badge.svg?branch=master)](https://coveralls.io/github/Y-F-Acoustics/python-deltasigma?branch=master)
-[![BSD 2 clause license](http://img.shields.io/badge/license-BSD-brightgreen.png)](https://raw.githubusercontent.com/ggventurini/python-deltasigma/master/LICENSE)
+[![Python package](https://github.com/A622266/deltasigma/actions/workflows/python-package.yml/badge.svg)](https://github.com/A622266/deltasigma/actions/workflows/python-package.yml)
+[![Python Package using Conda](https://github.com/A622266/deltasigma/actions/workflows/python-package-conda.yml/badge.svg)](https://github.com/A622266/deltasigma/actions/workflows/python-package-conda.yml)
+[![BSD 2 clause license](https://img.shields.io/badge/license-BSD-brightgreen.png)](LICENSE)
 
 
 ***
@@ -44,20 +49,29 @@ it is very heavily based.
 
 The fundamental functionality is available and working.
 
+On Linux (x86_64) with Python 3.12.3, NumPy 2.5.5, SciPy 1.18.1 and
+Matplotlib 3.11.2, installed with pip, the package test suite gives
+**230 passed, 3 skipped** (November 2026).
+
+| Area | State |
+|---|---|
+| Python 3.12 on Linux | Tested; the version targeted by the CI workflows |
+| Other Python versions | Not tested since the compatibility updates |
+| Windows and macOS | Not tested |
+| CBLAS simulation backend | Working; compiled at install time |
+| SciPy BLAS simulation backend | **Not working**: it does not compile on Python 3 |
+| Pure Python simulator | Available as a fallback, but much slower |
+
+The 3 skipped tests are those that need the SciPy BLAS backend.
+
 Secondary features such as "native" quadrature modulator support,
 PIS calculation or ESL are still work in progress. A list of functions
-and files is included in [files.csv](https://github.com/ggventurini/python-deltasigma/blob/master/files.csv),
-updated with the current status.
-
-Further functionality is expected to be completed in the next versions
-according to
-[the ROADMAP](https://github.com/ggventurini/python-deltasigma/blob/master/ROADMAP.md).
+and files is included in [files.csv](files.csv). Plans made by the original
+project are in [the ROADMAP](ROADMAP.md).
 
 ## Install
 
-`python-deltasigma` runs on Linux, Mac OS X and Windows.
-
-Installing requires **Python 3.7+**, **numpy**, **scipy**,
+Installing requires **Python 3** (tested with 3.12), **numpy**, **scipy**,
 **matplotlib** and **setuptools**.
 
 Installing also compiles the fast CBLAS simulation backend for
@@ -72,13 +86,19 @@ by default; set `BLAS_LIBS` to link against other libraries instead
 (space-separated, e.g. `BLAS_LIBS=cblas`). Installation fails if the backend
 cannot be built. Cython and numpy are fetched automatically at build time.
 
-To install a development version from Git, run from the repository root:
+On macOS and Windows, `setup.py` does not search for `cblas.h`, so `BLAS_H`
+must be set.
+
+To install this fork directly from GitHub:
+
+    pip install git+https://github.com/A622266/deltasigma.git
+
+or, from the root of a cloned repository:
 
     pip install .
 
-`pip install deltasigma` installs the
-[original stable version](https://github.com/ggventurini/python-deltasigma)
-from the [Python Package Index (PyPI)](https://pypi.org/project/deltasigma/),
+Note that `pip install deltasigma` installs the original release from the
+[Python Package Index (PyPI)](https://pypi.org/project/deltasigma/),
 which does not include these changes.
 
 ### Extras
@@ -87,8 +107,11 @@ Install the **[sphinx](http://sphinx-doc.org/)** package to build the
 documentation yourself.
 
 The test suite is run with
-**[pytest](https://pypi.org/project/pytest/)**, issuing:
+**[pytest](https://pypi.org/project/pytest/)**. From the root of a cloned
+repository, build the package in place, then run the tests:
 
+    pip install pytest
+    pip install -e .
     pytest -v deltasigma
 
 ## Documentation
@@ -102,8 +125,8 @@ ported from the MATLAB Delta Sigma toolbox:
 
 2. The original MATLAB Toolbox provides in-depth documentation, which
    is very useful to understand what the toolbox is capable of. See
-   [DSToolbox.pdf](https://github.com/ggventurini/python-deltasigma/blob/master/delsig/DSToolbox.pdf?raw=true)
-   and [OnePageStory.pdf](https://github.com/ggventurini/python-deltasigma/blob/master/delsig/OnePageStory.pdf?raw=true)
+   [DSToolbox.pdf](delsig/DSToolbox.pdf)
+   and [OnePageStory.pdf](delsig/OnePageStory.pdf)
    (*PDF warning*).
 
 3. The book:
@@ -121,17 +144,8 @@ ported from the MATLAB Delta Sigma toolbox:
 
 ## How to contribute
 
-I write this software in my free time, this is not funded research.
-
-If you find this package useful, you are welcome to freely contribute
-to its development in one of the following ways.
-
-### Send a pull request my way
-
-Pull requests are most gladly received!
-
-There are only a few *guidelines*, which can be overridden every time
-it is reasonable to do so:
+Pull requests are welcome. There are only a few *guidelines*, which can be
+overridden every time it is reasonable to do so:
 
 * Please try to follow `PEP8`.
 
@@ -139,24 +153,13 @@ it is reasonable to do so:
   `NaN`/`[]` as default values have their default value replaced with
   `None`.
 
-* If a function has a varible number of return values, its Python port
+* If a function has a variable number of return values, its Python port
   should implement the maximum number of return values.
 
-### Support python-deltasigma with a donation
+### Donations
 
-*I do not want your money.* I develop this software because I enjoy it and
-because I use it myself.
-
-If you wish to support the development of `python-deltasigma` and you wish
-to contribute monetarily, ***please donate to cancer research instead:***
-
-* **[Association for International Cancer Research *(eng)*](http://www.aicr.org.uk/donate.aspx)**,
-  or
-* **[Fond. IRCCS Istituto Nazionale dei Tumori *(it)*](http://www.istitutotumori.mi.it/modules.php?name=Content&pa=showpage&pid=24)**.
-
-Consider [sending me a mail](http://tinymailto.com/5310) afterwards, ***it
-makes for great motivation!***
-
+The original author, Giuseppe Venturini, asked that anyone wishing to support
+`python-deltasigma` financially ***donate to cancer research instead.***
 
 ## Licensing and copyright notice
 
